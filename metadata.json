@@ -1,0 +1,6 @@
+{
+  "name": "La matemateca · Trigonometría",
+  "description": "Actividad matemática interactiva sobre razones trigonométricas, relaciones fundamentales, ángulos notables y reducción al primer cuadrante.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

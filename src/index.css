@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --theme-rgb: 28, 43, 140;
+    --theme-hex: #1c2b8c;
+    --theme-dark: #141f6b;
+    --theme-light: #354bc4;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #faf7f2;
+    color: #1c1917;
+  }
+
+  .dark body {
+    background-color: #0e1117;
+    color: #f3f0ea;
+  }
+}
+
+.font-brand {
+  font-family: 'Gatore', 'Gabarito', sans-serif;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-math {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle slider styling matching RGB(28, 43, 140) */
+input[type="range"].trig-slider {
+  accent-color: #1c2b8c;
+}
+
+.dark input[type="range"].trig-slider {
+  accent-color: #6b80ff;
+}
+
+/* KaTeX optical alignment and dark mode readability */
+.katex {
+  font-size: 1.04em;
+}
+
+.katex-display {
+  margin: 0.55em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

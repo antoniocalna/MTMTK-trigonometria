@@ -1,0 +1,39 @@
+import { useMemo } from 'react';
+import katex from 'katex';
+
+interface MathFormulaProps {
+  tex: string;
+  display?: boolean;
+  className?: string;
+}
+
+export function MathFormula({ tex, display = false, className = '' }: MathFormulaProps) {
+  const html = useMemo(() => {
+    try {
+      return katex.renderToString(tex, {
+        displayMode: display,
+        throwOnError: false,
+        strict: false,
+        trust: false,
+      });
+    } catch {
+      return tex;
+    }
+  }, [tex, display]);
+
+  if (display) {
+    return (
+      <div
+        className={`overflow-x-auto max-w-full ${className}`}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    );
+  }
+
+  return (
+    <span
+      className={className}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+}
